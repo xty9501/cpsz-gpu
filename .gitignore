@@ -1,0 +1,25 @@
+# Local editor/agent state
+.claude/
+.codex/
+.agents/
+
+# Build outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# Generated data and profiling outputs
+*.dec
+profile_outputs/
+
+# Local third-party checkouts/builds
+external/
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo

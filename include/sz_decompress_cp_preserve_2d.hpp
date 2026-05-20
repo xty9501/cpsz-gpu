@@ -10,6 +10,12 @@ template<typename T>
 void
 sz_decompress_cp_preserve_2d_offline(const unsigned char * compressed, size_t r1, size_t r2, T *& U, T *& V);
 
+// v2: matches the CSZ2 output of sz_compress_cp_preserve_2d_offline_gpu_v2.
+// Uses GPU Huffman decode internally; otherwise identical reconstruction.
+template<typename T>
+void
+sz_decompress_cp_preserve_2d_offline_gpu_v2(const unsigned char * compressed, size_t r1, size_t r2, T *& U, T *& V);
+
 template<typename T>
 void
 sz_decompress_cp_preserve_2d_offline_log(const unsigned char * compressed, size_t r1, size_t r2, T *& U, T *& V);

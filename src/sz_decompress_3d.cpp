@@ -154,11 +154,26 @@ sz_decompress_2d_with_eb(const unsigned char * compressed, const double * precis
 	return dec_data;
 }
 template
-float * 
+float *
 sz_decompress_2d_with_eb<float>(const unsigned char * compressed, const double * precisions, size_t r1, size_t r2);
 template
-double * 
+double *
 sz_decompress_2d_with_eb<double>(const unsigned char * compressed, const double * precisions, size_t r1, size_t r2);
+
+// Explicit instantiations for cpSZ v2 GPU-Huffman decoder, which calls this
+// per-block Lorenzo reconstruction directly with its own type[] array.
+template
+void
+prediction_and_decompression_2d_with_border_prediction_with_eb<float>(
+    const DSize_2d& size, const double * precisions, const meanInfo<float>& mean_info,
+    int intv_radius, const float * reg_params, const unsigned char * indicator,
+    const int * type, const float * unpredictable_data_pos, float * dec_data);
+template
+void
+prediction_and_decompression_2d_with_border_prediction_with_eb<double>(
+    const DSize_2d& size, const double * precisions, const meanInfo<double>& mean_info,
+    int intv_radius, const float * reg_params, const unsigned char * indicator,
+    const int * type, const double * unpredictable_data_pos, double * dec_data);
 
 // use block-independant lorenzo pred & quant
 template<typename T>

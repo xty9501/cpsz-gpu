@@ -1,4 +1,5 @@
 #include "sz_compress_cp_preserve_2d.hpp"
+#include "sz_compress_cp_preserve_2d_gpu.cuh"
 #include "sz_decompress_cp_preserve_2d.hpp"
 #include "sz_lossless.hpp"
 #include "utils.hpp"
@@ -24,16 +25,20 @@ int main(int argc, char ** argv){
     // unsigned char * result = sz_compress_cp_preserve_2d_online_abs_relax_FN(U, V, r1, r2, result_size, false, max_eb);
     // unsigned char * result = sz_compress_cp_preserve_2d_bilinear_online_log(U, V, r1, r2, result_size, false, max_eb);
     // unsigned char * result = sz_compress_cp_preserve_2d_online_log(U, V, r1, r2, result_size, false, max_eb);
-    unsigned char * result = sz3_compress_cp_preserve_2d_online_abs(U, V, r1, r2, result_size, false, max_eb);
+    // unsigned char * result = sz3_compress_cp_preserve_2d_online_abs(U, V, r1, r2, result_size, false, max_eb);
+    unsigned char * result = sz_compress_cp_preserve_2d_offline_gpu(U, V, r1, r2, result_size, false, max_eb);
     unsigned char * result_after_lossless = NULL;
     size_t lossless_outsize = sz_lossless_compress(ZSTD_COMPRESSOR, 3, result, result_size, &result_after_lossless);
     err = clock_gettime(CLOCK_REALTIME, &end);
     cout << "Compression time: " << (double)(end.tv_sec - start.tv_sec) + (double)(end.tv_nsec - start.tv_nsec)/(double)1000000000 << "s" << endl;
     cout << "Compressed size = " << lossless_outsize << ", ratio = " << (2*num_elements*sizeof(float)) * 1.0/lossless_outsize << endl;
     free(result);
+    cout << "start Decompression\n";
     // exit(0);
     err = clock_gettime(CLOCK_REALTIME, &start);
     size_t lossless_output = sz_lossless_decompress(ZSTD_COMPRESSOR, result_after_lossless, lossless_outsize, &result, result_size);
+    cout << "Decompressed size after lossless = " << lossless_output << endl;
+    exit(0);
     float * dec_U = NULL;
     float * dec_V = NULL;
     // sz_decompress_cp_preserve_2d_offline<float>(result, r1, r2, dec_U, dec_V);
